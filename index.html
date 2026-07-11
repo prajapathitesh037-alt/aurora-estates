@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURORA ESTATES | Luxury Real Estate Portfolio & 3D Gallery</title>
+  <meta name="description" content="Discover premium luxury residences, penthouses, villas, and upcoming developments in Dubai, Mumbai, and globally with Aurora Estates' interactive 3D portfolio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor Followers -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
+  <div id="custom-cursor-ring" class="custom-cursor-ring" aria-hidden="true"></div>
+
+  <!-- Premium Top Navigation -->
+  <header class="top-nav" id="top-nav">
+    <div class="nav-left">
+      <a href="#" class="logo">AURORA ESTATES</a>
+    </div>
+    <nav class="nav-center" aria-label="Main Navigation">
+      <a href="#" class="nav-link">Properties</a>
+      <a href="#" class="nav-link">Developments</a>
+      <a href="#" class="nav-link">Investment</a>
+      <a href="#" class="nav-link">About</a>
+      <a href="#" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button type="button" class="lang-switch active" aria-label="Switch to English">En</button>
+      <span class="lang-divider">/</span>
+      <button type="button" class="lang-switch" aria-label="Switch to Hindi">हिंदी</button>
+    </div>
+    <!-- Mobile Hamburger Menu Button -->
+    <button type="button" class="hamburger-menu" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="drawer-nav">
+      <a href="#" class="drawer-link">Properties</a>
+      <a href="#" class="drawer-link">Developments</a>
+      <a href="#" class="drawer-link">Investment</a>
+      <a href="#" class="drawer-link">About</a>
+      <a href="#" class="drawer-link">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Sidebar Control Buttons (Desktop/Tablet) -->
+  <div class="side-controls">
+    <button type="button" class="control-btn" id="filter-btn" aria-label="Open property filters">
+      Filter Properties <span class="accent-plus">+</span>
+    </button>
+    <button type="button" class="control-btn" id="grid-toggle-btn" aria-label="Switch to grid view">
+      Grid view <span class="accent-plus">+</span>
+    </button>
+  </div>
+
+  <!-- Main Hero Content (3D Gallery & Orbit) -->
+  <main id="main-content">
+    
+    <!-- Hero Container -->
+    <section class="hero-section" id="hero-view">
+      
+      <!-- Static Category Labels Placed Around the Page Edges (Desktop only, scrollable row on mobile) -->
+      <div class="category-labels-container" id="category-labels">
+        <button type="button" class="category-label" data-category="Luxury Apartments">Luxury Apartments <sup>48</sup></button>
+        <button type="button" class="category-label" data-category="Villas">Villas <sup>32</sup></button>
+        <button type="button" class="category-label" data-category="Commercial">Commercial <sup>26</sup></button>
+        <button type="button" class="category-label" data-category="Waterfront">Waterfront <sup>22</sup></button>
+        <button type="button" class="category-label" data-category="Sky Residences">Sky Residences <sup>18</sup></button>
+        <button type="button" class="category-label" data-category="Plots">Plots <sup>15</sup></button>
+        <button type="button" class="category-label" data-category="Retail Spaces">Retail Spaces <sup>12</sup></button>
+        <button type="button" class="category-label" data-category="Farmhouses">Farmhouses <sup>10</sup></button>
+        <button type="button" class="category-label" data-category="Smart Homes">Smart Homes <sup>14</sup></button>
+        <button type="button" class="category-label" data-category="Penthouses">Penthouses <sup>8</sup></button>
+        <button type="button" class="category-label" data-category="Affordable Luxury">Affordable Luxury <sup>25</sup></button>
+        <button type="button" class="category-label" data-category="Upcoming Projects">Upcoming Projects <sup>19</sup></button>
+      </div>
+
+      <!-- Center Text Copy / Preview Area -->
+      <div class="center-preview-container" id="center-preview">
+        <!-- Default State -->
+        <div class="preview-state default-state active" id="default-preview-state">
+          <h1 class="hero-headline">Find Your Next Landmark Property.</h1>
+          <p class="hero-subheading">Explore 300+ curated luxury residences, commercial spaces, villas, and investment-ready developments.</p>
+        </div>
+
+        <!-- Hover/Active Preview State -->
+        <div class="preview-state hover-state" id="hover-preview-state">
+          <div class="preview-meta-top">
+            <span class="preview-status" id="preview-status">Ready to Move</span>
+            <span class="preview-price" id="preview-price">$3.5M - $5.5M</span>
+          </div>
+          <h2 class="preview-title" id="preview-title">Everest Estate</h2>
+          <div class="preview-image-wrapper">
+            <!-- Signature motif green square -->
+            <div class="corner-square-motif top-left"></div>
+            <img src="assets/fallback.svg" alt="Property Preview" id="preview-image" loading="lazy">
+          </div>
+          <div class="preview-meta-bottom">
+            <span class="preview-category" id="preview-category">Villas</span>
+            <span class="preview-dot">•</span>
+            <span class="preview-location" id="preview-location">Dubai</span>
+          </div>
+          <div class="preview-cta-wrapper" id="preview-cta-wrapper">
+            <a href="#" class="view-property-cta" id="view-property-cta">
+              View Property <span class="accent-plus">+</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Orbit / Ring Gallery Container -->
+      <div class="ring-gallery-outer">
+        <div class="ring-gallery-container" id="ring-container" role="region" aria-label="3D Property Gallery" tabindex="0">
+          <!-- Panels are dynamically injected by script.js -->
+        </div>
+      </div>
+
+      <!-- Bottom Help/Instruction Text -->
+      <div class="bottom-instructions">
+        MOVE TO EXPLORE · DRAG TO ROTATE · CLICK TO LOCK A PROPERTY
+      </div>
+
+    </section>
+
+    <!-- Editorial Grid View Section (Hidden by Default) -->
+    <section class="grid-section hidden" id="grid-view">
+      <div class="grid-header">
+        <h2 class="grid-title">Luxury Real Estate Portfolio</h2>
+        <p class="grid-subtitle">Viewing all 60 curated luxury projects</p>
+        <div class="grid-active-filters" id="grid-active-filters-summary">
+          <!-- Active filter pills appear here -->
+        </div>
+      </div>
+      
+      <div class="properties-grid" id="properties-grid-container">
+        <!-- Grid cards are dynamically injected by script.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fullscreen Minimal Filter Overlay -->
+  <div class="filter-overlay" id="filter-overlay" aria-hidden="true" role="dialog" aria-label="Filter Properties">
+    <button type="button" class="filter-close-btn" id="filter-close-btn" aria-label="Close filters">✕</button>
+    
+    <div class="filter-overlay-content">
+      <h2 class="filter-overlay-title">Filter Portfolio</h2>
+      
+      <form class="filter-form" id="filter-form" onsubmit="event.preventDefault();">
+        
+        <!-- Filter Column 1: Property Type -->
+        <div class="filter-group">
+          <h3>Property Type</h3>
+          <div class="filter-options">
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Luxury Apartments">
+              <span>Luxury Apartments</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Villas">
+              <span>Villas</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Commercial">
+              <span>Commercial</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Waterfront">
+              <span>Waterfront</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Sky Residences">
+              <span>Sky Residences</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="category" value="Farmhouses">
+              <span>Farmhouses</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Column 2: Location -->
+        <div class="filter-group">
+          <h3>Location</h3>
+          <div class="filter-options">
+            <label class="filter-checkbox">
+              <input type="checkbox" name="location" value="Dubai">
+              <span>Dubai</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="location" value="Abu Dhabi">
+              <span>Abu Dhabi</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="location" value="Mumbai">
+              <span>Mumbai</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="location" value="Goa">
+              <span>Goa</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="location" value="Gurugram">
+              <span>Gurugram</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="location" value="Bangalore">
+              <span>Bangalore</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Column 3: Budget Range -->
+        <div class="filter-group">
+          <h3>Budget</h3>
+          <div class="filter-options">
+            <label class="filter-radio">
+              <input type="radio" name="budget" value="all" checked>
+              <span>All Budgets</span>
+            </label>
+            <label class="filter-radio">
+              <input type="radio" name="budget" value="under-4">
+              <span>Under $4.0M</span>
+            </label>
+            <label class="filter-radio">
+              <input type="radio" name="budget" value="4-7">
+              <span>$4.0M - $7.0M</span>
+            </label>
+            <label class="filter-radio">
+              <input type="radio" name="budget" value="above-7">
+              <span>Above $7.0M</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Column 4: Status -->
+        <div class="filter-group">
+          <h3>Development Status</h3>
+          <div class="filter-options">
+            <label class="filter-checkbox">
+              <input type="checkbox" name="status" value="Ready to Move">
+              <span>Ready to Move</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="status" value="Under Construction">
+              <span>Under Construction</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="status" value="New Launch">
+              <span>New Launch</span>
+            </label>
+            <label class="filter-checkbox">
+              <input type="checkbox" name="status" value="Sold Out">
+              <span>Sold Out</span>
+            </label>
+          </div>
+        </div>
+
+      </form>
+
+      <div class="filter-actions">
+        <button type="button" class="filter-reset-btn" id="filter-reset-btn">Reset Filters</button>
+        <button type="button" class="filter-apply-btn" id="filter-apply-btn">Apply Filters</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="properties.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
